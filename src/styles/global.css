@@ -9,14 +9,14 @@
   --color-shell: #EFE3DA;
   --color-blush: #F3D5DA;
   --color-rose: #E7A6B0;
-  --color-rose-deep: #D27A88;
+  --color-rose-deep: #AD5263; /* was #D27A88: te licht voor tekst en voor witte tekst erop */
   --color-mint: #DCEFEC;
   --color-turquoise: #7CC9C2;
   --color-turquoise-deep: #3FA39A;
   --color-teal: #2C7A74;
   --color-ink: #2A2326;
   --color-ink-soft: #5C4F53;
-  --color-ink-mute: #8E7F84;
+  --color-ink-mute: #76686D; /* was #8E7F84: te weinig contrast op cream */
   --color-line: #ECDFD5;
 
   /* ── Typography ─────────────────────────────── */
@@ -89,7 +89,7 @@
     gap: 0.5rem;
     padding: 0.85rem 1.65rem;
     border-radius: var(--radius-pill);
-    background-color: var(--color-rose);
+    background-color: var(--color-rose-deep);
     color: var(--color-cream);
     font-weight: 500;
     font-size: 0.95rem;
@@ -98,7 +98,7 @@
     box-shadow: var(--shadow-rose);
   }
   .btn-primary:hover {
-    background-color: var(--color-rose-deep);
+    background-color: color-mix(in srgb, var(--color-rose-deep) 86%, #2A2326);
     transform: translateY(-1px);
     box-shadow: 0 16px 36px rgba(210, 122, 136, 0.32);
   }

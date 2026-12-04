@@ -44,7 +44,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         aria-controls="mobile-menu"
         data-menu-toggle
       >
-        <CatIcon name="menu" size={22} />
+        <CatIcon name="menu" size={22} class="menu-icoon-open" />
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="menu-icoon-dicht hidden" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
       </button>
     </div>
   </div>
@@ -80,6 +84,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     toggle.addEventListener('click', () => {
       const open = menu.classList.toggle('hidden') === false;
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+      // Open menu: een kruisje in plaats van de drie streepjes
+      toggle.querySelector('.menu-icoon-open')?.classList.toggle('hidden', open);
+      toggle.querySelector('.menu-icoon-dicht')?.classList.toggle('hidden', !open);
     });
   }
 </script>
