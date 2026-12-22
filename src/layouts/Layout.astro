@@ -17,8 +17,42 @@ const {
   image = '/og-default.jpg',
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${site.name}` : `${site.fullName}, ${site.tagline}`;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.fullName} in Arnhem, Gelderland`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+// Vertelt Google welke naam bij deze site hoort. Alleen de plaats, geen straat:
+// bezoek is uitsluitend op afspraak.
+const home = new URL('/', Astro.site).toString();
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: site.name,
+      alternateName: [site.fullName, 'Pecinta Kucing', 'Ragdoll Gelderland'],
+      inLanguage: 'nl-NL',
+      publisher: { '@id': `${home}#cattery` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${home}#cattery`,
+      url: home,
+      name: site.name,
+      alternateName: site.fullName,
+      description: site.description,
+      email: site.email,
+      founder: { '@type': 'Person', name: site.owner },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Arnhem',
+        addressRegion: 'Gelderland',
+        addressCountry: 'NL',
+      },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -35,6 +69,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="nl_NL" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -43,6 +79,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
